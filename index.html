@@ -31,8 +31,10 @@ nav a:hover,footer .links a:hover{background-size:100% 2px}
 .seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 17.5px Helvetica,sans-serif;letter-spacing:1px;pointer-events:none}
 .portrait{width:70%;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 1px 0 rgba(34,28,22,.12)}
 .portrait img{width:100%;height:100%;object-fit:cover}
-h1{font-size:min(17vw,19svh,250px);margin:2svh 0 2.5svh;padding-right:.06em}
-.signature{gap:18px;font:clamp(17px,1.55vw,30px) var(--serif);letter-spacing:.38em;text-indent:.38em}
+h1{font-size:min(17vw,19svh,250px);margin:2svh 0 2.5svh;padding-right:.06em;transition:transform .45s cubic-bezier(.22,.9,.3,1);cursor:default}
+h1:hover{transform:scale(1.045)}
+.signature{gap:18px;font:clamp(22px,2.1vw,44px) var(--serif);letter-spacing:.38em;text-indent:.38em;transition:transform .45s cubic-bezier(.22,.9,.3,1)}
+.signature:hover{transform:scale(1.06)}
 .signature:before,.signature:after{content:"";height:1px;width:55px;background:#ba8731}
 #works{background:var(--ink);color:var(--paper);padding:6vw 0}
 .heading{padding:0 var(--pad) 4vw}
@@ -62,8 +64,9 @@ details div{padding:12px 0}
 .job small{margin-left:1em;color:#795b48}
 .about{padding:0 var(--pad) 9vw;text-align:center}
 .about p{max-width:23em;margin:.65em auto;font:italic clamp(32px,4.2vw,90px)/1.12 var(--serif);letter-spacing:-.035em}
-.about span{display:block;margin-top:22px;font:normal .5em/1.5 var(--serif);letter-spacing:.06em;color:var(--coral)}
-.about p.ai{font-size:clamp(20px,2.5vw,50px);margin-top:1.1em}
+.about p span{display:block;margin-top:22px;font:normal .5em/1.5 var(--serif);letter-spacing:.06em;color:var(--coral)}
+.about p.sub{font-size:clamp(20px,2.5vw,50px);margin-top:1.1em}
+.about .degree{margin-top:2.6em;display:flex;gap:2.2em;justify-content:center;flex-wrap:wrap;font:italic clamp(15px,1.6vw,26px) var(--serif);letter-spacing:.02em}
 footer{background:var(--coral);color:var(--paper);padding-bottom:4vw}
 footer h2{font-size:15vw}
 footer h2 small{margin-left:2vw}
@@ -134,13 +137,23 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 </figure>
 <figure>
 <div class="tilt"><div class="crop"><img src="images/user-shots/IMG_1913_departure.jpg" alt="Departure 出发篇"></div></div>
-<details><summary><strong>56.7K</strong><span class="tag">Departure 出发篇</span></summary>
-<div>56.7K views 播放 · 367 likes 点赞</div></details>
+<details><summary><strong>76K</strong><span class="tag">Study Abroad 留学</span></summary>
+<div>76K views 播放 · 367 likes 点赞</div></details>
+</figure>
+<figure>
+<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_chicago_vlog.jpg" alt="Chicago 小钱in Chicago"></div></div>
+<details><summary><strong>268K</strong><span class="tag">Study Abroad 留学Vlog</span></summary>
+<div>268K views 播放</div></details>
 </figure>
 <figure>
 <div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_f68e141d_IMG_1912_62b866.jpg" alt="Skiing 冬奥滑雪"></div></div>
 <details><summary><strong>24.6K</strong><span class="tag">Skiing 冬奥滑雪</span></summary>
 <div>24.6K views 播放 · 772 likes 点赞</div></details>
+</figure>
+<figure>
+<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_ear_piercing.jpg" alt="Ear Piercing 打耳洞"></div></div>
+<details><summary><strong>100K</strong><span class="tag">Beauty 美妆</span></summary>
+<div>100K views 播放 · 1,210 likes 点赞</div></details>
 </figure>
 <figure>
 <div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_6f5f1d24_IMG_1908_ecd2f2.jpg" alt="SchoolDay 校园日"></div></div>
@@ -158,19 +171,9 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <div>11.8K views 播放 · 324 likes 点赞</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/NY逛街Vlog_2150.jpg" alt="NY Shopping Vlog 纽约逛街"></div></div>
-<details><summary><strong>2,150</strong><span class="tag">Shopping 逛街Vlog</span></summary>
-<div>2,150 likes 点赞 · Pinned on RED 置顶</div></details>
-</figure>
-<figure>
-<div class="tilt"><div class="crop"><img src="images/PresnDayVlog_455.jpg" alt="Presidents' Day Shopping Vlog"></div></div>
-<details><summary><strong>455</strong><span class="tag">Shopping 逛街Vlog</span></summary>
-<div>455 likes 点赞</div></details>
-</figure>
-<figure>
-<div class="tilt"><div class="crop"><img src="images/法拉盛云逛街_430.jpg" alt="Flushing Shopping Vlog 法拉盛云逛街"></div></div>
-<details><summary><strong>430</strong><span class="tag">Shopping 逛街Vlog</span></summary>
-<div>430 likes 点赞</div></details>
+<div class="tilt"><div class="crop"><img src="images/NY逛街Vlog_2150.jpg" alt="NY Shopping 纽约逛街"></div></div>
+<details><summary><strong>78K</strong><span class="tag">Shopping 逛街Vlog</span></summary>
+<div>78K views 播放 · Pinned on RED 置顶</div></details>
 </figure>
 </div>
 </section>
@@ -193,7 +196,7 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <section class="about" id="about">
 <small>About me · 关于我</small>
 <p>I share one edge: I've been the creator brands book — and the marketer who books them.<span lang="zh">我的优势：品牌想找的博主，和找博主的品牌，我都当过。</span></p>
-<p class="ai">I build with AI agents — this site, my content pipeline, my weekly reports.<span lang="zh">我的工作流是 AI 原生的：这个网站、我的内容流水线、我的周报，都是人机协作做出来的。</span></p>
+<p class="sub">One person runs the whole line — idea, camera, edit, report.<span lang="zh">一个人跑完整条流水线：选题、拍摄、剪辑、复盘，都是我自己来。</span></p>
 <div class="degree"><span>M.S. Project Management · NYU 纽约大学项目管理硕士</span>　<span>B.S. Economics · Rutgers 罗格斯大学经济学学士</span></div>
 </section>
 </main>
