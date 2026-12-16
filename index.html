@@ -30,8 +30,10 @@ nav a:hover,footer .links a:hover{background-size:100% 2px}
 .hero{min-height:94svh;display:flex;flex-direction:column}
 .center{flex:1;display:grid;justify-items:center;align-content:center;padding:3svh 0 6svh}
 .seal{position:relative;width:min(82vw,52svh,600px);aspect-ratio:1;display:grid;place-items:center}
-.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 22px Helvetica,sans-serif;letter-spacing:1px;pointer-events:none;transition:scale .45s cubic-bezier(.22,.9,.3,1)}
-.seal:hover svg{scale:1.045}
+.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 22px Helvetica,sans-serif;letter-spacing:1px;pointer-events:none}
+.seal svg text{pointer-events:all;cursor:default;transition:transform .3s cubic-bezier(.22,.9,.3,1)}
+.seal svg text:hover{transform:translateY(-6px)}
+.seal svg .star{fill:#ba8731;font-size:15px}
 .portrait{width:70%;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 1px 0 rgba(34,28,22,.12)}
 .portrait img{width:100%;height:100%;object-fit:cover}
 h1{font-size:min(17vw,19svh,250px);margin:2svh 0 2.5svh;padding-right:.06em;transition:transform .45s cubic-bezier(.22,.9,.3,1);cursor:default}
@@ -49,7 +51,7 @@ button:disabled{opacity:.35;cursor:default}
 .rail{display:flex;gap:clamp(20px,2.5vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);padding:16px var(--pad) 30px;scrollbar-color:var(--gold) #392e29;scrollbar-width:thin}
 figure{flex:0 0 min(81vw,clamp(310px,26vw,400px));scroll-snap-align:start}
 .crop{clip-path:inset(0% 0% 0% 0%);aspect-ratio:4/5;overflow:hidden;background:#342a24}
-.crop img{display:block;width:100%;transform:translateY(-9%) scale(1.34)}
+.crop img{display:block;width:100%;transform:translateY(12%) scale(1.18)}
 summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #ffffff45;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:22px}
@@ -76,6 +78,10 @@ details div{padding:12px 0}
 .reasons p span{display:block;margin-top:8px;font:normal clamp(13px,1vw,17px)/1.4 var(--serif);letter-spacing:.05em;color:var(--coral)}
 .reasons i{display:block;margin-top:1.2vw;font:normal clamp(12px,.95vw,15px)/1.55 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:.02em;color:#795b48;font-style:normal}
 .about .degree{margin-top:1.4em;display:flex;gap:1.2em;justify-content:center;flex-wrap:wrap;font:italic clamp(13px,1.1vw,18px) var(--serif);letter-spacing:.02em}
+.about .edu{margin:5vw auto 0;max-width:1400px;border-top:1px solid #e6dcc8;padding-top:2.4vw}
+.about .edu i{display:block;font:italic 500 clamp(15px,1.4vw,24px) var(--serif);color:#ba8731;letter-spacing:.2em;margin-bottom:1vw}
+.about .edu p{font:italic clamp(20px,1.9vw,34px)/1.5 var(--serif);letter-spacing:-.02em}
+.about .edu p span{display:block;font:normal clamp(13px,1.1vw,18px)/1.6 var(--serif);color:#795b48;letter-spacing:.02em}
 @media(max-width:760px){.reasons{grid-template-columns:1fr;gap:14px}.reasons article{padding:22px 18px}}
 footer{background:var(--coral);color:var(--paper);padding-bottom:4vw}
 footer h2{font-size:15vw}
@@ -107,7 +113,7 @@ nav{gap:3vw;letter-spacing:0}nav span,.job small{display:block;margin:3px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 figure,.job,.crop img{transition:.55s ease}
 .rail:has(figure:hover) figure:not(:hover){opacity:.42}
-figure:hover img{transform:translateY(-9%) scale(1.42)}
+figure:hover img{transform:translateY(12%) scale(1.26)}
 .job:hover{color:var(--coral)}
 }
 </style>
@@ -126,7 +132,14 @@ figure:hover img{transform:translateY(-9%) scale(1.42)}
 <div class="portrait"><img src="headshot.jpg" alt="Jiamei Qian 钱佳美"></div>
 <svg viewBox="0 0 400 400" role="img" aria-label="Marketing specialist · Content creator · 85K+ followers · NY/NJ / 市场营销专员 · 内容创作者 · 8.5万以上粉丝 · 纽约及新泽西">
 <defs><path id="orbit" d="M200 200m-180 0a180 180 0 1 1 360 0a180 180 0 1 1 -360 0"/></defs>
-<text><textPath href="#orbit" textLength="1129" lengthAdjust="spacingAndGlyphs">MARKETING SPECIALIST ✦ CONTENT CREATOR ✦ 85K+ FOLLOWERS ✦ NY/NJ ✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="12.5%" text-anchor="middle">MARKETING SPECIALIST</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="25%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="37.5%" text-anchor="middle">CONTENT CREATOR</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="50%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="62.5%" text-anchor="middle">85K+ FOLLOWERS</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="75%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="87.5%" text-anchor="middle">NY/NJ</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="100%" text-anchor="middle">✦</textPath></text>
 </svg>
 </div>
 <h1>Jiamei <em>Qian</em></h1>
@@ -214,9 +227,9 @@ figure:hover img{transform:translateY(-9%) scale(1.42)}
 <article>
 <p>I think in numbers<span lang="zh">我用数字说话</span></p>
 <i>Morgan Stanley &amp; BCG trained · weekly reports · Python &amp; SPSS</i>
-<div class="degree"><span>M.S. Project Management · NYU 纽约大学</span><span>B.S. Economics · Rutgers 罗格斯大学</span></div>
 </article>
 </div>
+<div class="edu"><i>Education · 学历</i><p>M.S. Project Management · NYU 纽约大学<span>B.S. Economics · Rutgers 罗格斯大学</span></p></div>
 </section>
 </main>
 <footer id="contact">
@@ -261,6 +274,26 @@ window.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', update);
   update();
 
+  const nums = document.querySelectorAll('.numbers strong');
+  const io = new IntersectionObserver(es => es.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const label = el.dataset.v || (el.dataset.v = el.textContent);
+    const target = parseFloat(label.replace(/[^\d.]/g, '')) || 0;
+    const prefix = label.match(/^[^\d]*/)[0];
+    const suffix = label.replace(/^.*\d/, '');
+    const t0 = performance.now(), dur = 1800;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * ease) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    io.unobserve(el);
+  }), {threshold:.35});
+  nums.forEach(n => io.observe(n));
+
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add(motion.media, () => {
@@ -280,17 +313,10 @@ window.addEventListener('DOMContentLoaded', () => {
     });
     gsap.from('.crop', {clipPath:'inset(0% 0% 100% 0%)',duration:1.6,stagger:.14,
       ease:'power3.out',clearProps:'clipPath',scrollTrigger:{trigger:rail,start:'top 95%',once:true}});
-    const values = [...document.querySelectorAll('.numbers strong')].map(el => ({el,label:el.textContent}));
-    const counter = {progress:0};
-    gsap.to(counter,{progress:1,ease:'none',scrollTrigger:{trigger:'.numbers',start:'top bottom',end:'top 25%',scrub:true},
-      onUpdate:() => values.forEach(({el,label}) => {
-        el.textContent = label.replace(/\d+/, n => Math.round(n*counter.progress));
-      })});
     return () => {
       controller.abort();
       gsap.killTweensOf(interactive);
       interactive.forEach(el => el.style.removeProperty('transform'));
-      values.forEach(({el,label}) => el.textContent = label);
     };
   });
 });
