@@ -310,14 +310,21 @@ window.addEventListener('DOMContentLoaded', () => {
   const railEl = document.querySelector('.rail');
   if (railEl) {
     let paused = false;
+    const resumeTimer = () => { paused = false; };
     railEl.addEventListener('mouseenter', () => { paused = true; });
-    railEl.addEventListener('mouseleave', () => { paused = false; });
-    railEl.addEventListener('touchstart', () => { paused = true; }, {passive:true});
+    railEl.addEventListener('mouseleave', resumeTimer);
+    let touchResume;
+    railEl.addEventListener('touchstart', () => {
+      paused = true;
+      clearTimeout(touchResume);
+      touchResume = setTimeout(resumeTimer, 6000);
+    }, {passive:true});
     setInterval(() => {
       if (paused) return;
-      railEl.scrollLeft += .6;
-      if (railEl.scrollLeft >= railEl.scrollWidth - railEl.clientWidth - 4) railEl.scrollLeft = 0;
-    }, 40);
+      const max = railEl.scrollWidth - railEl.clientWidth;
+      if (railEl.scrollLeft >= max - 8) railEl.scrollTo({left: 0, behavior: 'smooth'});
+      else railEl.scrollBy({left: Math.max(280, railEl.clientWidth * .8), behavior: 'smooth'});
+    }, 3800);
   }
 
   if (!window.gsap || !window.ScrollTrigger) return;
