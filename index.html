@@ -30,13 +30,16 @@ nav a:hover,footer .links a:hover{background-size:100% 2px}
 .hero{min-height:94svh;display:flex;flex-direction:column}
 .center{flex:1;display:grid;justify-items:center;align-content:center;padding:3svh 0 6svh}
 .seal{position:relative;width:min(82vw,52svh,600px);aspect-ratio:1;display:grid;place-items:center}
-.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 11.5px Helvetica,sans-serif;pointer-events:none}
+.seal svg{position:absolute;width:100%;height:100%;overflow:visible;z-index:3;fill:var(--coral);font:bold 11.5px Helvetica,sans-serif;pointer-events:none}
 .seal svg text{pointer-events:all;cursor:default;transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.22,.9,.3,1),fill .3s}
 .seal svg text:hover{transform:translateY(-6px) scale(5);fill:#1a1512}
 .seal svg .star{fill:#ba8731;font-size:9px}
 .portrait{width:70%;aspect-ratio:1;overflow:hidden;border-radius:50%}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.06)}
 h1{font-size:min(17vw,19svh,250px);margin:2svh 0 2.5svh;padding-right:.06em;transition:transform .45s cubic-bezier(.22,.9,.3,1);cursor:default}
+.tagline{max-width:44ch;text-align:center;font:italic 500 clamp(16px,1.55vw,27px)/1.45 var(--serif);letter-spacing:-.01em}
+.tagline em{color:var(--coral);font-style:italic}
+.tagline span{display:block;font:normal clamp(13px,1.15vw,19px)/1.7 "Helvetica Neue",Helvetica,sans-serif;color:#795b48;margin-top:.7em;letter-spacing:.03em}
 h1:hover{transform:scale(1.045)}
 .signature{gap:18px;font:clamp(22px,2.1vw,44px) var(--serif);letter-spacing:.38em;text-indent:.38em;transition:transform .45s cubic-bezier(.22,.9,.3,1)}
 .signature:hover{transform:scale(1.06)}
@@ -50,8 +53,8 @@ button:enabled:hover{background:var(--paper);color:var(--ink)}
 button:disabled{opacity:.35;cursor:default}
 .rail{display:flex;gap:clamp(20px,2.5vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);padding:16px var(--pad) 30px;scrollbar-color:var(--gold) #392e29;scrollbar-width:thin}
 figure{flex:0 0 min(81vw,clamp(310px,26vw,400px));scroll-snap-align:start}
-.crop{clip-path:inset(0% 0% 0% 0%);aspect-ratio:4/5;overflow:hidden;background:#342a24}
-.crop img{display:block;width:100%;transform:scale(1.06)}
+.crop{clip-path:inset(0% 0% 0% 0%);overflow:hidden;background:#342a24}
+.crop img{display:block;width:100%;height:auto}
 summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #ffffff45;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:22px}
@@ -115,7 +118,7 @@ nav{gap:3vw;letter-spacing:0}nav span,.job small{display:block;margin:3px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 figure,.job,.crop img{transition:.55s ease}
 .rail:has(figure:hover) figure:not(:hover){opacity:.42}
-figure:hover img{transform:scale(1.14)}
+figure:hover img{transform:none}
 .job:hover{color:var(--coral)}
 }
 </style>
@@ -153,6 +156,7 @@ figure:hover img{transform:scale(1.14)}
 </svg>
 </div>
 <h1>Jiamei <em>Qian</em></h1>
+<p class="tagline">I've sat on both sides of the table — <em>running brand campaigns</em> and <em>growing my own 85K audience.</em><span>既做品牌方的 marketing，也亲手从 0 养大自己的观众——品牌要什么、观众爱看什么，两端我都懂。</span></p>
 <div class="signature" lang="zh">钱佳美</div>
 </div>
 </section>
@@ -161,47 +165,37 @@ figure:hover img{transform:scale(1.14)}
 <div class="controls"></div></div>
 <div class="rail" tabindex="0" role="region" aria-label="RED posts / 小红书作品">
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_249e3865_IMG_1911_367ab1.jpg" alt="Stage 校园舞台"></div></div>
+<div class="tilt"><div class="crop"><img src="images/covers/stage_dance.jpg" alt="Stage 校园舞台"></div></div>
 <details><summary><strong>479K</strong><span class="tag">Stage 校园舞台</span></summary>
 <div>479K views 播放 · 6,175 likes 点赞</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_chicago_vlog.jpg" alt="Chicago 小钱in Chicago"></div></div>
+<div class="tilt"><div class="crop"><img src="images/covers/study_in_us.jpg" alt="In US 小钱留学Vlog"></div></div>
 <details><summary><strong>268K</strong><span class="tag">Study Abroad 留学Vlog</span></summary>
 <div>268K views 播放</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_ear_piercing.jpg" alt="Ear Piercing 打耳洞"></div></div>
+<div class="tilt"><div class="crop"><img src="images/covers/beauty.jpg" alt="Beauty 打耳洞"></div></div>
 <details><summary><strong>100K</strong><span class="tag">Beauty 美妆</span></summary>
 <div>100K views 播放 · 1,210 likes 点赞</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/NY逛街Vlog_2150.jpg" alt="NY Shopping 纽约逛街"></div></div>
+<div class="tilt"><div class="crop"><img src="images/covers/ny_shopping.jpg" alt="NY Shopping 纽约逛街"></div></div>
 <details><summary><strong>78K</strong><span class="tag">Shopping 逛街Vlog</span></summary>
 <div>78K views 播放 · Pinned on RED 置顶</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_1913_departure.jpg" alt="Departure 出发篇"></div></div>
-<details><summary><strong>76K</strong><span class="tag">Study Abroad 留学</span></summary>
+<div class="tilt"><div class="crop"><img src="images/covers/study_departure.jpg" alt="Departure 出发篇"></div></div>
+<details><summary><strong>76K</strong><span class="tag">Study Abroad 出发篇</span></summary>
 <div>76K views 播放 · 367 likes 点赞</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_f68e141d_IMG_1912_62b866.jpg" alt="Skiing 冬奥滑雪"></div></div>
+<div class="tilt"><div class="crop"><img src="images/covers/ski_snow.jpg" alt="Skiing 冬奥滑雪"></div></div>
 <details><summary><strong>24.6K</strong><span class="tag">Skiing 冬奥滑雪</span></summary>
 <div>24.6K views 播放 · 772 likes 点赞</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_6f5f1d24_IMG_1908_ecd2f2.jpg" alt="SchoolDay 校园日"></div></div>
-<details><summary><strong>13.9K</strong><span class="tag">SchoolDay 校园日</span></summary>
-<div>13.9K views 播放 · 425 likes 点赞</div></details>
-</figure>
-<figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_182fd125_IMG_1909_1ca5d7.jpg" alt="NYU Plog 纽大日常"></div></div>
-<details><summary><strong>13.7K</strong><span class="tag">NYU Plog 纽大日常</span></summary>
-<div>13.7K views 播放 · 472 likes 点赞</div></details>
-</figure>
-<figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_1910_nyu_admit.jpg" alt="Admission 纽大官宣"></div></div>
+<div class="tilt"><div class="crop"><img src="images/covers/nyu_admit.jpg" alt="Admission 纽大官宣"></div></div>
 <details><summary><strong>11.8K</strong><span class="tag">Admission 纽大官宣</span></summary>
 <div>11.8K views 播放 · 324 likes 点赞</div></details>
 </figure>
