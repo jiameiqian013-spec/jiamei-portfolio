@@ -30,10 +30,10 @@ nav a:hover,footer .links a:hover{background-size:100% 2px}
 .hero{min-height:94svh;display:flex;flex-direction:column}
 .center{flex:1;display:grid;justify-items:center;align-content:center;padding:3svh 0 6svh}
 .seal{position:relative;width:min(82vw,52svh,600px);aspect-ratio:1;display:grid;place-items:center}
-.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 14px Helvetica,sans-serif;letter-spacing:.5px;pointer-events:none}
-.seal svg text{pointer-events:all;cursor:default;transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.22,.9,.3,1)}
-.seal svg text:hover{transform:translateY(-5px) scale(1.32)}
-.seal svg .star{fill:#ba8731;font-size:11px}
+.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 11.5px Helvetica,sans-serif;pointer-events:none}
+.seal svg text{pointer-events:all;cursor:default;transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.22,.9,.3,1),fill .3s}
+.seal svg text:hover{transform:translateY(-6px) scale(5);fill:#1a1512}
+.seal svg .star{fill:#ba8731;font-size:9px}
 .portrait{width:70%;aspect-ratio:1;overflow:hidden;border-radius:50%}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.06)}
 h1{font-size:min(17vw,19svh,250px);margin:2svh 0 2.5svh;padding-right:.06em;transition:transform .45s cubic-bezier(.22,.9,.3,1);cursor:default}
@@ -51,7 +51,7 @@ button:disabled{opacity:.35;cursor:default}
 .rail{display:flex;gap:clamp(20px,2.5vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);padding:16px var(--pad) 30px;scrollbar-color:var(--gold) #392e29;scrollbar-width:thin}
 figure{flex:0 0 min(81vw,clamp(310px,26vw,400px));scroll-snap-align:start}
 .crop{clip-path:inset(0% 0% 0% 0%);aspect-ratio:4/5;overflow:hidden;background:#342a24}
-.crop img{display:block;width:100%;transform:translateY(12%) scale(1.18)}
+.crop img{display:block;width:100%;transform:scale(1.06)}
 summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #ffffff45;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:22px}
@@ -115,7 +115,7 @@ nav{gap:3vw;letter-spacing:0}nav span,.job small{display:block;margin:3px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 figure,.job,.crop img{transition:.55s ease}
 .rail:has(figure:hover) figure:not(:hover){opacity:.42}
-figure:hover img{transform:translateY(12%) scale(1.26)}
+figure:hover img{transform:scale(1.14)}
 .job:hover{color:var(--coral)}
 }
 </style>
@@ -134,17 +134,21 @@ figure:hover img{transform:translateY(12%) scale(1.26)}
 <div class="portrait"><img src="headshot.jpg" alt="Jiamei Qian 钱佳美"></div>
 <svg viewBox="0 0 400 400" role="img" aria-label="Marketing specialist · Content creator · 85K+ followers · NY/NJ / 市场营销专员 · 内容创作者 · 8.5万以上粉丝 · 纽约及新泽西">
 <defs><path id="orbit" d="M200 200m-180 0a180 180 0 1 1 360 0a180 180 0 1 1 -360 0"/></defs>
-<text class="seg"><textPath href="#orbit" startOffset="8.33%" text-anchor="middle">MARKETING SPECIALIST</textPath></text>
-<text class="star"><textPath href="#orbit" startOffset="16.67%" text-anchor="middle">✦</textPath></text>
-<text class="seg"><textPath href="#orbit" startOffset="25%" text-anchor="middle">CONTENT CREATOR</textPath></text>
-<text class="star"><textPath href="#orbit" startOffset="33.33%" text-anchor="middle">✦</textPath></text>
-<text class="seg"><textPath href="#orbit" startOffset="41.67%" text-anchor="middle">85K+ FOLLOWERS</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="6.25%" text-anchor="middle">MARKETING SPECIALIST</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="12.5%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="18.75%" text-anchor="middle">CONTENT CREATOR</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="25%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="31.25%" text-anchor="middle">85K+ FOLLOWERS</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="37.5%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="43.75%" text-anchor="middle">600K+ VIEWS</textPath></text>
 <text class="star"><textPath href="#orbit" startOffset="50%" text-anchor="middle">✦</textPath></text>
-<text class="seg"><textPath href="#orbit" startOffset="58.33%" text-anchor="middle">600K+ VIEWS</textPath></text>
-<text class="star"><textPath href="#orbit" startOffset="66.67%" text-anchor="middle">✦</textPath></text>
-<text class="seg"><textPath href="#orbit" startOffset="75%" text-anchor="middle">BILINGUAL 中英双语</textPath></text>
-<text class="star"><textPath href="#orbit" startOffset="83.33%" text-anchor="middle">✦</textPath></text>
-<text class="seg"><textPath href="#orbit" startOffset="91.67%" text-anchor="middle">NYU · E-COMMERCE</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="56.25%" text-anchor="middle">KOL MARKETING</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="62.5%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="68.75%" text-anchor="middle">SHOPIFY · E-COMMERCE</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="75%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="81.25%" text-anchor="middle">BILINGUAL 中英双语</textPath></text>
+<text class="star"><textPath href="#orbit" startOffset="87.5%" text-anchor="middle">✦</textPath></text>
+<text class="seg"><textPath href="#orbit" startOffset="93.75%" text-anchor="middle">NYU · NEW YORK</textPath></text>
 <text class="star"><textPath href="#orbit" startOffset="100%" text-anchor="middle">✦</textPath></text>
 </svg>
 </div>

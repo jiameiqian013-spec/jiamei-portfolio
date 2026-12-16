@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jiamei Qian · Marketing Specialist & Content Creator</title>
+<style>
+:root{
+  --paper:#f7f3ec; --card:#fffdfa; --ink:#221c16; --sub:#6f675d; --faint:#a99f92;
+  --line:#e7dfd2; --accent:#c4402f; --accent-soft:#f3d9d2;
+  --serif:"Georgia","Times New Roman","Songti SC",serif;
+  --sans:"Helvetica Neue",Arial,"PingFang SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+::selection{background:var(--accent-soft)}
+
+.top{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:var(--serif);font-size:19px;letter-spacing:.5px}
+.logo em{color:var(--accent);font-style:normal}
+nav a{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);text-decoration:none;margin-left:26px}
+nav a:hover{color:var(--accent)}
+
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:start}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,76px);line-height:1.04;letter-spacing:-1.5px}
+h1 .zh{display:block;font-size:.38em;color:var(--sub);letter-spacing:.35em;margin-top:16px}
+.lede{margin-top:30px;font-family:var(--serif);font-size:19px;color:var(--sub);max-width:46ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);transition:.18s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.profile{background:var(--card);border:1px solid var(--line);padding:30px 30px 26px;box-shadow:0 1px 0 var(--line)}
+.profile .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--line);color:var(--sub)}
+.profile dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.profile dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.profile dd{font-family:var(--serif);font-size:16px;padding:4px 0 0}
+.profile dd small{font-family:var(--sans);font-size:12px;color:var(--sub)}
+
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 8px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-family:var(--serif);font-size:44px;font-weight:400;letter-spacing:-1px}
+.stat b i{font-style:normal;color:var(--accent)}
+.stat span{font-size:12px;letter-spacing:.06em;color:var(--sub);text-transform:uppercase}
+
+.shead{padding:70px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.shead h2{font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:-.5px}
+.shead h2 span{color:var(--faint)}
+.shead p{font-size:13px;color:var(--sub);max-width:38ch;text-align:right}
+
+.feed{columns:3;column-gap:18px;padding-bottom:16px}
+@media(max-width:900px){.feed{columns:2}}
+@media(max-width:560px){.feed{columns:1}}
+.pin{break-inside:avoid;margin-bottom:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .2s}
+.pin:hover{transform:translateY(-3px)}
+.pin .ph{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;color:#fff8ef;font-family:var(--serif);font-size:40px;letter-spacing:2px}
+.pin:nth-child(1) .ph{background:#b0563e}
+.pin:nth-child(2) .ph{background:#5a6b52}
+.pin:nth-child(3) .ph{background:#3e4a5c}
+.pin:nth-child(4) .ph{background:#8c6d4f}
+.pin:nth-child(5) .ph{background:#a34a5e}
+.pin:nth-child(6) .ph{background:#c4402f}
+.pin .body{padding:16px 18px 18px}
+.pin h3{font-size:15.5px;font-weight:600}
+.pin h3 .zh{font-weight:400;color:var(--faint);font-size:13px;margin-left:8px}
+.pin p{font-size:13.5px;color:var(--sub);margin-top:7px}
+.pin .metrics{display:flex;gap:18px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--faint);letter-spacing:.05em}
+.pin .metrics b{color:var(--accent);font-weight:600}
+
+.brands{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+.brands .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;padding:30px 0}
+.brands span{font-family:var(--serif);font-size:17px;color:var(--sub)}
+.brands span.loud{color:var(--ink)}
+.brands .more{font-family:var(--sans);font-size:12px;color:var(--faint)}
+
+.xp{padding-bottom:10px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:34px;padding:34px 0;border-top:1px solid var(--line)}
+.job .when{font-size:12.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;padding-top:5px}
+.job .when b{display:block;color:var(--accent);font-size:13px;margin-bottom:6px}
+.job h3{font-family:var(--serif);font-size:23px;font-weight:400}
+.job .org{font-size:13.5px;color:var(--sub);margin:2px 0 14px}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:22px;margin-bottom:9px;font-size:14.5px;color:#3d362e}
+.job li::before{content:"·";position:absolute;left:2px;color:var(--accent);font-weight:700;font-size:20px;line-height:1}
+.job li b{color:var(--ink)}
+
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:20px}
+@media(max-width:800px){.edu{grid-template-columns:1fr}}
+.edu .deg{background:var(--card);border:1px solid var(--line);padding:26px 24px}
+.deg b{font-size:15px;display:block}
+.deg .school{font-family:var(--serif);font-size:17px;margin:8px 0 2px}
+.deg .yr{font-size:12px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+
+.contact{background:var(--ink);color:var(--paper);margin-top:70px}
+.contact .wrap{padding:86px 28px;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+.contact h2{font-family:var(--serif);font-size:clamp(34px,4.6vw,52px);font-weight:400;line-height:1.15;letter-spacing:-.5px}
+.contact h2 em{color:#e0795f;font-style:italic}
+.contact .zh{margin-top:18px;font-size:14px;letter-spacing:.3em;color:#b5aa9c}
+.contact ul{list-style:none}
+.contact li{padding:13px 0;border-bottom:1px solid #3a342c;font-size:15px}
+.contact li b{display:inline-block;width:110px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8578}
+.contact a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--accent)}
+.contact a:hover{color:#f0a08e}
+
+footer .wrap{padding:26px 28px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:none}
+  .contact .wrap{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:8px}
+  .shead p{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="logo">Jiamei<em>.</em>Qian</div>
+  <nav>
+    <a href="#creator">Creator</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Marketing Specialist · Content Creator · NY / NJ</p>
+    <h1>I grow audiences &amp; retail brands — with content people actually watch.
+      <span class="zh">内容创作 · 品牌营销 · 数据驱动</span>
+    </h1>
+    <p class="lede">I'm the person behind an <b>85,000+ organic cross-platform following</b> (RED / Instagram / Douyin) — and the marketer at a golf &amp; retail brand who plans the campaigns, runs the Shopify catalog, and reports the numbers every Friday. Creator instincts, operator discipline.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#contact">Work with me</a>
+      <a class="btn ghost" href="#creator">See the work</a>
+    </div>
+  </div>
+  <aside class="profile">
+    <div class="tagrow">
+      <span class="tag">Social Media</span><span class="tag">E-commerce</span><span class="tag">KOL / Partnerships</span><span class="tag">Bilingual EN·中文</span>
+    </div>
+    <dl>
+      <div><dt>Now</dt><dd>Marketing Specialist<small> · Knox</small></dd></div>
+      <div><dt>Degree</dt><dd>M.S. Project Management<small> · NYU '26</small></dd></div>
+      <div><dt>Undergrad</dt><dd>B.S. Economics<small> · Rutgers '25</small></dd></div>
+      <div><dt>Based in</dt><dd>New York<small> / New Jersey</small></dd></div>
+      <div><dt>Platforms</dt><dd>RED · IG · Douyin<small> · TikTok</small></dd></div>
+      <div><dt>Toolkit</dt><dd>Shopify · Python · SPSS<small> · Excel</small></dd></div>
+    </dl>
+  </aside>
+</div></header>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>85<i>K+</i></b><span>organic followers built from zero</span></div>
+  <div class="stat"><b>60<i>K</i></b><span>followers gained in one 6-month run</span></div>
+  <div class="stat"><b>20<i>+</i></b><span>repeat brand collaborations</span></div>
+  <div class="stat"><b>+15<i>%</i></b><span>engagement vs. platform average</span></div>
+</div></div>
+
+<main class="wrap">
+
+  <section id="creator">
+    <div class="shead">
+      <h2>Creator Feed <span>/ 创作手记</span></h2>
+      <p>The accounts I run for myself and the brands I run for work — lifestyle, fashion, beauty and golf content, full process from concept to camera to conversion data.</p>
+    </div>
+    <div class="feed">
+      <article class="pin"><div class="ph">GOLF</div>
+        <div class="body"><h3>Golf course content series<span class="zh">球场系列</span></h3>
+        <p>Running robot-POV and course-lifestyle series for a NYC golf brand — turning one venue into an ongoing episodic franchise across IG / TikTok / RED.</p>
+        <div class="metrics"><span>Full-cycle: brief → shoot → edit → report</span></div></div>
+      </article>
+      <article class="pin"><div class="ph">BEAUTY</div>
+        <div class="body"><h3>Beauty &amp; skincare reviews<span class="zh">美妆测评</span></h3>
+        <p>20+ repeat brand collaborations: product selection, honest-review formats, and post-campaign conversion analysis I hand to the brand.</p>
+        <div class="metrics"><span>Repeat rate <b>20+</b> brands</span></div></div>
+      </article>
+      <article class="pin"><div class="ph">LIFE</div>
+        <div class="body"><h3>Lifestyle &amp; city content<span class="zh">生活方式</span></h3>
+        <p>The vertical that built the audience: NYC living, fashion hauls and daily rituals — optimized with timing and engagement data, 12% average monthly growth.</p>
+        <div class="metrics"><span>+60K followers in 6 months</span></div></div>
+      </article>
+      <article class="pin"><div class="ph">RETAIL</div>
+        <div class="body"><h3>Pro Shop retail storytelling<span class="zh">门店内容</span></h3>
+        <p>Merchandising meets media: new-arrival walls, mannequin styling and in-store traffic flow research turned into shoppable content for the shop.</p>
+        <div class="metrics"><span>Shopify · Matrixify · POS</span></div></div>
+      </article>
+      <article class="pin"><div class="ph">EVENT</div>
+        <div class="body"><h3>Event coverage playbook<span class="zh">活动全案</span></h3>
+        <p>Pre-event teasers, live coverage, post-event recap — a repeatable playbook (e.g. Live Music at the Terrace) with photography briefs and reporting.</p>
+        <div class="metrics"><span>Pre → Live → Post</span></div></div>
+      </article>
+      <article class="pin"><div class="ph">DATA</div>
+        <div class="body"><h3>Zero-error product launch<span class="zh">零失误上架</span></h3>
+        <p>Cleaned J.LINDEBERG vendor data, verified every style, size and barcode against 48 physical label photos, then imported 14 products / 48 variants — 114/114 records OK.</p>
+        <div class="metrics"><span>Success rate <b>100%</b></span></div></div>
+      </article>
+    </div>
+    <div class="brands"><div class="wrap">
+      <span class="loud">Brand collaborations</span>
+      <span>20+ partners across beauty · fashion · lifestyle</span>
+      <span class="more">[账号链接与代表作品发布前替换]</span>
+    </div></div>
+  </section>
+
+  <section id="experience">
+    <div class="shead">
+      <h2>Experience <span>/ 履历</span></h2>
+      <p>Marketing roles at a golf &amp; retail brand, plus finance-grade internships that taught me to treat content like an investment: measured, benchmarked, reported.</p>
+    </div>
+    <div class="xp">
+      <div class="job"><div class="when"><b>Aug 2026 – Present</b>New York</div>
+        <div><h3>Marketing Specialist</h3><p class="org">Knox — golf center &amp; retail (Pro Shop, Shopify)</p>
+        <ul>
+          <li>Plan <b>social media content and promotional campaigns</b> end-to-end, plus customer-facing marketing collateral and events from concept to execution.</li>
+          <li>Run <b>KOL outreach and partnership management</b> — sourcing, negotiating and coordinating collaborations that grow brand awareness and engagement.</li>
+          <li>Own <b>Shopify inventory operations</b>: product setup, stock intake, catalog updates, merchandising, and wholesale vendor communication.</li>
+        </ul></div>
+      </div>
+      <div class="job"><div class="when"><b>2023 – Present</b>Independent</div>
+        <div><h3>Content Creator</h3><p class="org">RED (Xiaohongshu) · Instagram · Douyin — 85,000+ organic followers</p>
+        <ul>
+          <li>Grew cross-platform audience by <b>≈60K followers in six months</b>; engagement runs ≈15% above platform average.</li>
+          <li>Produce lifestyle, fashion, beauty and golf content: concept, filming, editing, publishing and performance review — solo.</li>
+          <li>Completed <b>20+ repeat brand collaborations</b>, using reach, engagement, timing and conversion data to refine strategy.</li>
+        </ul></div>
+      </div>
+      <div class="job"><div class="when"><b>Jun – Aug 2023</b>Beijing</div>
+        <div><h3>Investment Banking Intern</h3><p class="org">Morgan Stanley China</p>
+        <ul>
+          <li>Analyzed <b>20+ financing events</b> and capital-flow trends in China's coffee industry to surface emerging investment themes.</li>
+          <li>Benchmarked ownership, governance and profitability across major firms; translated findings into client-ready presentations.</li>
+        </ul></div>
+      </div>
+      <div class="job"><div class="when"><b>Dec 2022 – Mar 2023</b>Shanghai</div>
+        <div><h3>Business Consulting Intern</h3><p class="org">Boston Consulting Group (BCG)</p>
+        <ul>
+          <li>Researched China's automotive market from filings, industry reports and market databases.</li>
+          <li>Supported financial/operational benchmarking; packaged analysis into <b>executive-ready recommendations</b> for client leadership.</li>
+        </ul></div>
+      </div>
+      <div class="job"><div class="when"><b>Jun – Dec 2021</b>Beijing</div>
+        <div><h3>Store Team Leader</h3><p class="org">Brandy Melville</p>
+        <ul>
+          <li>Led an <b>eight-member team</b> across scheduling, service, merchandising, inventory and cashier ops.</li>
+          <li>Improved restocking process — <b>−20% out-of-stock incidents</b>; supported a <b>+15% lift</b> in organic store traffic.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="shead"><h2>Education <span>/ 教育</span></h2></div>
+    <div class="edu">
+      <div class="deg"><b>M.S. Project Management</b><div class="school">New York University</div><div class="yr">Aug 2026</div></div>
+      <div class="deg"><b>B.S. Economics · Entrepreneurship minor</b><div class="school">Rutgers University</div><div class="yr">May 2025</div></div>
+      <div class="deg"><b>Economics coursework</b><div class="school">UC Davis</div><div class="yr">2020 – 2022</div></div>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's make something people <em>actually stop scrolling</em> for.</h2>
+    <p class="zh">合作 · 咨询 · 内推 —— 都欢迎聊聊</p>
+  </div>
+  <ul>
+    <li><b>Email</b><a href="mailto:jiameiqian013@gmail.com">jiameiqian013@gmail.com</a></li>
+    <li><b>LinkedIn</b><a href="[LinkedIn URL]">[替换 LinkedIn]</a></li>
+    <li><b>RED / IG</b><a href="[账号链接]">[替换账号链接]</a></li>
+    <li><b>Resume</b><a href="Jiamei_Qian_Professional_Resume.pdf">Download PDF</a></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Jiamei Qian — New York / New Jersey</span>
+  <span>Work authorization: [OPT status] · Open to NYC/NJ marketing &amp; e-commerce roles</span>
+</div></footer>
+
+</body>
+</html>
