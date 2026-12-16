@@ -7,6 +7,8 @@
 <style>
 :root{--paper:#faf5eb;--ink:#1a1512;--coral:#c33f2b;--gold:#ecb349;--pad:5vw;--serif:Georgia,"Times New Roman","Songti SC",serif}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:12px}
 body,h1,h2,p,figure{margin:0}
 body{background:var(--paper);color:var(--ink);font:15px/1.4 "Helvetica Neue",Helvetica,"PingFang SC",sans-serif}
 a{color:inherit;text-decoration:none}
@@ -65,8 +67,12 @@ details div{padding:12px 0}
 .about{padding:0 var(--pad) 9vw;text-align:center}
 .about p{max-width:23em;margin:.65em auto;font:italic clamp(32px,4.2vw,90px)/1.12 var(--serif);letter-spacing:-.035em}
 .about p span{display:block;margin-top:22px;font:normal .5em/1.5 var(--serif);letter-spacing:.06em;color:var(--coral)}
-.about p.sub{font-size:clamp(20px,2.5vw,50px);margin-top:1.1em}
-.about .degree{margin-top:2.6em;display:flex;gap:2.2em;justify-content:center;flex-wrap:wrap;font:italic clamp(15px,1.6vw,26px) var(--serif);letter-spacing:.02em}
+.reasons{counter-reset:r;max-width:1100px;margin:0 auto}
+.reasons article{border-top:1px solid #1a151244;padding:4.5vw 0 3.5vw;counter-increment:r}
+.reasons article:first-child{border-top:0;padding-top:2vw}
+.reasons article:before{content:"0" counter(r);display:block;font:italic 500 clamp(15px,1.4vw,24px) var(--serif);color:#ba8731;letter-spacing:.2em;margin-bottom:1.6vw}
+.reasons article:nth-child(2) p{font-size:clamp(26px,3.4vw,72px)}
+.about .degree{margin-top:2.4em;display:flex;gap:2.2em;justify-content:center;flex-wrap:wrap;font:italic clamp(15px,1.6vw,26px) var(--serif);letter-spacing:.02em}
 footer{background:var(--coral);color:var(--paper);padding-bottom:4vw}
 footer h2{font-size:15vw}
 footer h2 small{margin-left:2vw}
@@ -195,9 +201,18 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 </section>
 <section class="about" id="about">
 <small>About me · 关于我</small>
-<p>I share one edge: I've been the creator brands book — and the marketer who books them.<span lang="zh">我的优势：品牌想找的博主，和找博主的品牌，我都当过。</span></p>
-<p class="sub">One person runs the whole line — idea, camera, edit, report.<span lang="zh">一个人跑完整条流水线：选题、拍摄、剪辑、复盘，都是我自己来。</span></p>
-<div class="degree"><span>M.S. Project Management · NYU 纽约大学项目管理硕士</span>　<span>B.S. Economics · Rutgers 罗格斯大学经济学学士</span></div>
+<div class="reasons">
+<article>
+<p>People actually watch what I make — 85K+ followers, grown from zero.<span lang="zh">我做的内容真的有人看——从 0 涨到 8 万 5，一条条攒出来的。</span></p>
+</article>
+<article>
+<p>One person runs the whole line — idea, camera, edit, report. AI does the heavy lifting; I make the calls.<span lang="zh">一个人跑完整条流水线：选题、拍摄、剪辑、复盘。重活交给 AI，主意我自己拿。</span></p>
+</article>
+<article>
+<p>I was trained to think in numbers — Morgan Stanley, BCG, then NYU.<span lang="zh">我被训练成用数字说话的人——先在投行和咨询里学复盘，再去纽大学方法。</span></p>
+<div class="degree"><span>M.S. Project Management · NYU 纽约大学</span><span>B.S. Economics · Rutgers 罗格斯大学</span></div>
+</article>
+</div>
 </section>
 </main>
 <footer id="contact">
@@ -215,6 +230,15 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 window.addEventListener('DOMContentLoaded', () => {
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) and (prefers-reduced-motion:no-preference)');
   const rail = document.querySelector('.rail');
+  document.querySelectorAll('nav a, footer .links a[href^="#"], a.logo').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = a.getAttribute('href');
+      if (target && target.startsWith('#') && target.length > 1) {
+        const el = document.querySelector(target);
+        if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
   const arrows = [-1,1].map(direction => {
     const button = document.createElement('button');
     button.textContent = direction < 0 ? '←' : '→';
@@ -244,10 +268,10 @@ window.addEventListener('DOMContentLoaded', () => {
       dot.hidden = false;
       document.body.classList.add('motion');
       dot.style.transform = 'translate('+e.clientX+'px,'+e.clientY+'px)';
-      dot.classList.toggle('big', !!e.target.closest('figure,button'));
+      dot.classList.toggle('big', !!e.target.closest('figure'));
     });
     on(document,'mouseleave', () => dot.hidden = true);
-    const interactive = document.querySelectorAll('.tilt,.portrait');
+    const interactive = document.querySelectorAll('.tilt');
     interactive.forEach(el => {
       const magnetic = el.matches('a');
       on(el,'mousemove', e => {
