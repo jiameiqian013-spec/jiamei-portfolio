@@ -30,7 +30,8 @@ nav a:hover,footer .links a:hover{background-size:100% 2px}
 .hero{min-height:94svh;display:flex;flex-direction:column}
 .center{flex:1;display:grid;justify-items:center;align-content:center;padding:3svh 0 6svh}
 .seal{position:relative;width:min(82vw,52svh,600px);aspect-ratio:1;display:grid;place-items:center}
-.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 17.5px Helvetica,sans-serif;letter-spacing:1px;pointer-events:none}
+.seal svg{position:absolute;width:100%;height:100%;fill:var(--coral);font:bold 22px Helvetica,sans-serif;letter-spacing:1px;pointer-events:none;transition:scale .45s cubic-bezier(.22,.9,.3,1)}
+.seal:hover svg{scale:1.045}
 .portrait{width:70%;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 1px 0 rgba(34,28,22,.12)}
 .portrait img{width:100%;height:100%;object-fit:cover}
 h1{font-size:min(17vw,19svh,250px);margin:2svh 0 2.5svh;padding-right:.06em;transition:transform .45s cubic-bezier(.22,.9,.3,1);cursor:default}
@@ -48,7 +49,7 @@ button:disabled{opacity:.35;cursor:default}
 .rail{display:flex;gap:clamp(20px,2.5vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);padding:16px var(--pad) 30px;scrollbar-color:var(--gold) #392e29;scrollbar-width:thin}
 figure{flex:0 0 min(81vw,clamp(310px,26vw,400px));scroll-snap-align:start}
 .crop{clip-path:inset(0% 0% 0% 0%);aspect-ratio:4/5;overflow:hidden;background:#342a24}
-.crop img{display:block;width:100%;transform:translateY(-6%) scale(1.12)}
+.crop img{display:block;width:100%;transform:translateY(-9%) scale(1.34)}
 summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #ffffff45;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:22px}
@@ -67,12 +68,15 @@ details div{padding:12px 0}
 .about{padding:0 var(--pad) 9vw;text-align:center}
 .about p{max-width:23em;margin:.65em auto;font:italic clamp(32px,4.2vw,90px)/1.12 var(--serif);letter-spacing:-.035em}
 .about p span{display:block;margin-top:22px;font:normal .5em/1.5 var(--serif);letter-spacing:.06em;color:var(--coral)}
-.reasons{counter-reset:r;max-width:1100px;margin:0 auto}
-.reasons article{border-top:1px solid #1a151244;padding:4.5vw 0 3.5vw;counter-increment:r}
-.reasons article:first-child{border-top:0;padding-top:2vw}
-.reasons article:before{content:"0" counter(r);display:block;font:italic 500 clamp(15px,1.4vw,24px) var(--serif);color:#ba8731;letter-spacing:.2em;margin-bottom:1.6vw}
-.reasons article:nth-child(2) p{font-size:clamp(26px,3.4vw,72px)}
-.about .degree{margin-top:2.4em;display:flex;gap:2.2em;justify-content:center;flex-wrap:wrap;font:italic clamp(15px,1.6vw,26px) var(--serif);letter-spacing:.02em}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;max-width:1400px;margin:3vw auto 0;text-align:left;counter-reset:r}
+.reasons article{counter-increment:r;background:#fffdf8;border:1px solid #e6dcc8;padding:2.6vw 2vw;transition:transform .3s cubic-bezier(.22,.9,.3,1),box-shadow .3s}
+.reasons article:hover{transform:translateY(-10px);box-shadow:0 26px 52px -18px rgba(26,21,18,.35)}
+.reasons article:before{content:"0" counter(r);display:block;font:italic 500 clamp(15px,1.4vw,24px) var(--serif);color:#ba8731;letter-spacing:.2em;margin-bottom:1vw}
+.reasons p{font:italic clamp(22px,2vw,34px)/1.15 var(--serif);letter-spacing:-.03em}
+.reasons p span{display:block;margin-top:8px;font:normal clamp(13px,1vw,17px)/1.4 var(--serif);letter-spacing:.05em;color:var(--coral)}
+.reasons i{display:block;margin-top:1.2vw;font:normal clamp(12px,.95vw,15px)/1.55 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:.02em;color:#795b48;font-style:normal}
+.about .degree{margin-top:1.4em;display:flex;gap:1.2em;justify-content:center;flex-wrap:wrap;font:italic clamp(13px,1.1vw,18px) var(--serif);letter-spacing:.02em}
+@media(max-width:760px){.reasons{grid-template-columns:1fr;gap:14px}.reasons article{padding:22px 18px}}
 footer{background:var(--coral);color:var(--paper);padding-bottom:4vw}
 footer h2{font-size:15vw}
 footer h2 small{margin-left:2vw}
@@ -103,11 +107,8 @@ nav{gap:3vw;letter-spacing:0}nav span,.job small{display:block;margin:3px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 figure,.job,.crop img{transition:.55s ease}
 .rail:has(figure:hover) figure:not(:hover){opacity:.42}
-figure:hover img{transform:translateY(-6%) scale(1.19)}
+figure:hover img{transform:translateY(-9%) scale(1.42)}
 .job:hover{color:var(--coral)}
-.motion figure,.motion button{cursor:none}
-#dot{position:fixed;top:0;left:0;border-radius:50%;background:#fff;mix-blend-mode:difference;width:20px;height:20px;pointer-events:none;z-index:10;translate:-50% -50%;transition:scale .25s}
-#dot.big{scale:4.2}
 }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -125,7 +126,7 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <div class="portrait"><img src="headshot.jpg" alt="Jiamei Qian 钱佳美"></div>
 <svg viewBox="0 0 400 400" role="img" aria-label="Marketing specialist · Content creator · 85K+ followers · NY/NJ / 市场营销专员 · 内容创作者 · 8.5万以上粉丝 · 纽约及新泽西">
 <defs><path id="orbit" d="M200 200m-180 0a180 180 0 1 1 360 0a180 180 0 1 1 -360 0"/></defs>
-<text><textPath href="#orbit" textLength="1129" lengthAdjust="spacingAndGlyphs">MARKETING SPECIALIST ✦ CONTENT CREATOR ✦ 85K+ FOLLOWERS ✦ NY/NJ ✦ MARKETING SPECIALIST ✦ CONTENT CREATOR ✦ 85K+ FOLLOWERS ✦ NY/NJ ✦ MARKETING SPECIALIST ✦ CONTENT CREATOR ✦ 85K+ FOLLOWERS ✦ NY/NJ ✦</textPath></text>
+<text><textPath href="#orbit" textLength="1129" lengthAdjust="spacingAndGlyphs">MARKETING SPECIALIST ✦ CONTENT CREATOR ✦ 85K+ FOLLOWERS ✦ NY/NJ ✦</textPath></text>
 </svg>
 </div>
 <h1>Jiamei <em>Qian</em></h1>
@@ -142,24 +143,29 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <div>479K views 播放 · 6,175 likes 点赞</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_1913_departure.jpg" alt="Departure 出发篇"></div></div>
-<details><summary><strong>76K</strong><span class="tag">Study Abroad 留学</span></summary>
-<div>76K views 播放 · 367 likes 点赞</div></details>
-</figure>
-<figure>
 <div class="tilt"><div class="crop"><img src="images/user-shots/IMG_chicago_vlog.jpg" alt="Chicago 小钱in Chicago"></div></div>
 <details><summary><strong>268K</strong><span class="tag">Study Abroad 留学Vlog</span></summary>
 <div>268K views 播放</div></details>
 </figure>
 <figure>
-<div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_f68e141d_IMG_1912_62b866.jpg" alt="Skiing 冬奥滑雪"></div></div>
-<details><summary><strong>24.6K</strong><span class="tag">Skiing 冬奥滑雪</span></summary>
-<div>24.6K views 播放 · 772 likes 点赞</div></details>
-</figure>
-<figure>
 <div class="tilt"><div class="crop"><img src="images/user-shots/IMG_ear_piercing.jpg" alt="Ear Piercing 打耳洞"></div></div>
 <details><summary><strong>100K</strong><span class="tag">Beauty 美妆</span></summary>
 <div>100K views 播放 · 1,210 likes 点赞</div></details>
+</figure>
+<figure>
+<div class="tilt"><div class="crop"><img src="images/NY逛街Vlog_2150.jpg" alt="NY Shopping 纽约逛街"></div></div>
+<details><summary><strong>78K</strong><span class="tag">Shopping 逛街Vlog</span></summary>
+<div>78K views 播放 · Pinned on RED 置顶</div></details>
+</figure>
+<figure>
+<div class="tilt"><div class="crop"><img src="images/user-shots/IMG_1913_departure.jpg" alt="Departure 出发篇"></div></div>
+<details><summary><strong>76K</strong><span class="tag">Study Abroad 留学</span></summary>
+<div>76K views 播放 · 367 likes 点赞</div></details>
+</figure>
+<figure>
+<div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_f68e141d_IMG_1912_62b866.jpg" alt="Skiing 冬奥滑雪"></div></div>
+<details><summary><strong>24.6K</strong><span class="tag">Skiing 冬奥滑雪</span></summary>
+<div>24.6K views 播放 · 772 likes 点赞</div></details>
 </figure>
 <figure>
 <div class="tilt"><div class="crop"><img src="images/user-shots/dashboard_20261214_130531_6f5f1d24_IMG_1908_ecd2f2.jpg" alt="SchoolDay 校园日"></div></div>
@@ -175,11 +181,6 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <div class="tilt"><div class="crop"><img src="images/user-shots/IMG_1910_nyu_admit.jpg" alt="Admission 纽大官宣"></div></div>
 <details><summary><strong>11.8K</strong><span class="tag">Admission 纽大官宣</span></summary>
 <div>11.8K views 播放 · 324 likes 点赞</div></details>
-</figure>
-<figure>
-<div class="tilt"><div class="crop"><img src="images/NY逛街Vlog_2150.jpg" alt="NY Shopping 纽约逛街"></div></div>
-<details><summary><strong>78K</strong><span class="tag">Shopping 逛街Vlog</span></summary>
-<div>78K views 播放 · Pinned on RED 置顶</div></details>
 </figure>
 </div>
 </section>
@@ -203,13 +204,16 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <small>About me · 关于我</small>
 <div class="reasons">
 <article>
-<p>People actually watch what I make — 85K+ followers, grown from zero.<span lang="zh">我做的内容真的有人看——从 0 涨到 8 万 5，一条条攒出来的。</span></p>
+<p>I grow audiences from zero<span lang="zh">我能把受众从 0 做起来</span></p>
+<i>+60K followers in six months · 600K+ total views · top video 479K</i>
 </article>
 <article>
-<p>One person runs the whole line — idea, camera, edit, report. AI does the heavy lifting; I make the calls.<span lang="zh">一个人跑完整条流水线：选题、拍摄、剪辑、复盘。重活交给 AI，主意我自己拿。</span></p>
+<p>I run brand marketing end-to-end<span lang="zh">品牌营销，我一个人闭环</span></p>
+<i>Campaigns · KOL · Shopify · 20+ repeat brand collabs · 114/114 zero-error launch</i>
 </article>
 <article>
-<p>I was trained to think in numbers — Morgan Stanley, BCG, then NYU.<span lang="zh">我被训练成用数字说话的人——先在投行和咨询里学复盘，再去纽大学方法。</span></p>
+<p>I think in numbers<span lang="zh">我用数字说话</span></p>
+<i>Morgan Stanley &amp; BCG trained · weekly reports · Python &amp; SPSS</i>
 <div class="degree"><span>M.S. Project Management · NYU 纽约大学</span><span>B.S. Economics · Rutgers 罗格斯大学</span></div>
 </article>
 </div>
@@ -225,7 +229,6 @@ figure:hover img{transform:translateY(-6%) scale(1.19)}
 <a href="Jiamei_Qian_Professional_Resume.pdf">Resume 简历 PDF</a>
 </div>
 </footer>
-<div id="dot" hidden></div>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) and (prefers-reduced-motion:no-preference)');
@@ -263,14 +266,6 @@ window.addEventListener('DOMContentLoaded', () => {
   gsap.matchMedia().add(motion.media, () => {
     const controller = new AbortController();
     const on = (el,type,fn) => el.addEventListener(type,fn,{signal:controller.signal});
-    const dot = document.querySelector('#dot');
-    on(document,'mousemove', e => {
-      dot.hidden = false;
-      document.body.classList.add('motion');
-      dot.style.transform = 'translate('+e.clientX+'px,'+e.clientY+'px)';
-      dot.classList.toggle('big', !!e.target.closest('figure'));
-    });
-    on(document,'mouseleave', () => dot.hidden = true);
     const interactive = document.querySelectorAll('.tilt');
     interactive.forEach(el => {
       const magnetic = el.matches('a');
@@ -293,8 +288,6 @@ window.addEventListener('DOMContentLoaded', () => {
       })});
     return () => {
       controller.abort();
-      dot.hidden = true;
-      document.body.classList.remove('motion');
       gsap.killTweensOf(interactive);
       interactive.forEach(el => el.style.removeProperty('transform'));
       values.forEach(({el,label}) => el.textContent = label);
